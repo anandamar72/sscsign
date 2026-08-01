@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   
-  <title>Frequently Asked Questions (FAQs) — SSC Sign</title>
-  <meta name="description" content="Find answers to all your questions about Staff Selection Commission (SSC) signature and photo resizing, DPI preservation, local browser security, and rejection fixes." />
+  <title>SSC Sign FAQs — Signature and Photo Upload Help</title>
+  <meta name="description" content="Answers to practical SSC application-image questions: file size checks, cropping, local processing, live capture, and what to do when an upload is rejected." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sscsign.in/faq.html" />
 
@@ -345,8 +345,9 @@
       </a>
       <div class="nav-links">
         <a href="/">Home</a>
-        <a href="/ssc-photo-guide.html">Photo Guide</a>
         <a href="/ssc-signature-guide.html">Signature Guide</a>
+        <a href="/ssc-photo-formatter.html">Photo Tool</a>
+        <a href="/ssc-photo-guide.html">Photo Guide</a>
         <a href="/faq.html" class="active">FAQs</a>
         <a href="/about.html">About</a>
       </div>
@@ -354,87 +355,51 @@
 
     <!-- Main Content Area -->
     <main class="glass-card content-area">
-      <h1>Frequently Asked Questions (FAQs)</h1>
-      <div class="meta-date">Last Updated: July 14, 2026</div>
+      <h1>Frequently asked questions</h1>
+      <div class="meta-date">Reviewed: August 1, 2026 · Always compare with the active notification</div>
 
-      <p>Here you'll find solutions to common issues related to signature compression, photo requirements, and government portal rejection errors.</p>
+      <p>These answers explain how the SSC Sign tools work and how to check an application image before uploading it. SSC forms do not all use the same requirements, so the current recruitment notice remains the final source.</p>
 
       <div class="faq-container">
         
-        <!-- FAQ 1 -->
         <div class="faq-wrapper">
-          <h3>What is the official size and dimensions for signatures in SSC exams?</h3>
-          <div class="faq-answer">
-            <p>For most Staff Selection Commission (SSC) applications, the signature must be strictly between <strong>10 KB and 20 KB</strong> in size. The physical aspect ratio of the image should be 3:1 (typically 6.0 cm in width × 2.0 cm in height). At a standard resolution of 300 DPI, this equates to exactly <strong>709 × 236 pixels</strong>.</p>
-          </div>
+          <h3>Are 10–20 KB and 6 × 2 cm the official signature rules for every SSC exam?</h3>
+          <div class="faq-answer"><p>No. Those values are common references used by some forms. The active notification may specify a different size range, ratio, pixel canvas, or capture method. Read the exact upload instructions before using the <a href="/">signature formatter</a>.</p></div>
         </div>
 
-        <!-- FAQ 2 -->
         <div class="faq-wrapper">
-          <h3>What are the photo specifications for SSC registration?</h3>
-          <div class="faq-answer">
-            <p>Your uploaded scanned passport photo must sit strictly in the <strong>20 KB to 50 KB</strong> size range. The physical boundaries are 3.5 cm width × 4.5 cm height. The photo must be captured against a light-colored background, showing your face clearly without spectacles or head coverings.</p>
-          </div>
+          <h3>Why does the formatter show about 709 × 236 pixels for a signature?</h3>
+          <div class="faq-answer"><p>Six centimetres at 300 pixels per inch is about 708.66 pixels, and two centimetres is about 236.22 pixels. The tool rounds those values to 709 × 236 for its example canvas. That calculation is useful when a form describes physical size and DPI, but it does not override a different pixel requirement in the form.</p></div>
         </div>
 
-        <!-- FAQ 3 -->
         <div class="faq-wrapper">
-          <h3>Why does the SSC portal reject signature uploads?</h3>
-          <div class="faq-answer">
-            <p>Rejections typically happen due to automated validation failures. Common triggers include:</p>
-            <ul>
-              <li>File size outside the bounds (e.g., 9.8 KB or 20.2 KB).</li>
-              <li>A gray, textured, or shadowed paper background.</li>
-              <li>Signing in red, green, or other non-standard ink.</li>
-              <li>Writing your signature in all CAPITAL letters.</li>
-              <li>Missing DPI tags in the file metadata.</li>
-            </ul>
-          </div>
+          <h3>What should I do if the portal rejects the signature?</h3>
+          <div class="faq-answer"><p>Read the exact rejection message, then check the active notification, the downloaded file’s actual byte size, its JPG format, the crop, and the visible background. Also confirm that you used the correct upload field. A file can look correct but still be wrong for a different notification.</p></div>
         </div>
 
-        <!-- FAQ 4 -->
         <div class="faq-wrapper">
-          <h3>How do I fix the "DPI check failed" or "Resolution mismatch" error on government portals?</h3>
-          <div class="faq-answer">
-            <p>Official portals parse the binary header of image files for JFIF metadata tags. If you use generic editing software, the tags may default to 72 DPI or be missing completely. SSC Sign automatically patches the APP0 header block of the JPEG binary, injecting the 300 DPI horizontal and vertical resolution tags so the file passes validation.</p>
-          </div>
+          <h3>Does SSC Sign upload or store my image?</h3>
+          <div class="faq-answer"><p>The signature and photo tools read the selected file and process it in your browser using a local canvas. They do not send the image to an SSC Sign server or save it in an application database. The site does load ordinary third-party assets and page-usage analytics; see the <a href="/privacy.html">privacy policy</a> for details.</p></div>
         </div>
 
-        <!-- FAQ 5 -->
         <div class="faq-wrapper">
-          <h3>Is my signature image uploaded to any server or database?</h3>
-          <div class="faq-answer">
-            <p><strong>No.</strong> Your privacy is fully guaranteed. SSC Sign uses a client-side architecture. The Canvas processing, paper whitening filters, and compression searches are carried out directly inside your web browser on your own device. No image data is sent over the internet or saved to any external database.</p>
-          </div>
+          <h3>What is the difference between the photo tool and live photo capture?</h3>
+          <div class="faq-answer"><p>The <a href="/ssc-photo-formatter.html">photo formatter</a> prepares a local JPG for a file-upload field. Live capture happens inside the official application portal and may require the camera, a particular pose, or an on-screen verification step. A pre-edited image cannot replace a live capture requirement.</p></div>
         </div>
 
-        <!-- FAQ 6 -->
         <div class="faq-wrapper">
-          <h3>Can I sign in capital letters?</h3>
-          <div class="faq-answer">
-            <p>No. SSC portal rules state that signatures written in BLOCK CAPITAL letters will not be accepted. You must sign in your natural cursive or running handwriting style.</p>
-          </div>
+          <h3>Why is my signature output below the example size range?</h3>
+          <div class="faq-answer"><p>Large white areas and simple dark strokes compress efficiently, so a clean signature can produce a small file. Try a sharper source, adjust the whitening control gently, and keep the strokes readable. If the result is still outside the current form’s range, compare it with the notification rather than destroying image quality to hit a number.</p></div>
         </div>
 
-        <!-- FAQ 7 -->
         <div class="faq-wrapper">
-          <h3>What should I do if my compressed signature size is below 10 KB?</h3>
-          <div class="faq-answer">
-            <p>If your signature is thin or very small, the file size may drop below 10 KB. To resolve this:
-            <ul>
-              <li>Decrease the **Signature Whitening Contrast** slider on our tool. This retains more color depth and increases the file size.</li>
-              <li>Increase the **Inner Margin (Padding)** slider to fit the image correctly.</li>
-              <li>If the issue persists, capture the signature again using a slightly thicker pen (like a gel pen) and reload it.</li>
-            </ul>
-          </div>
+          <h3>Can I use the tools on a phone?</h3>
+          <div class="faq-answer"><p>Yes, on a modern mobile browser that supports file selection and canvas export. For the best result, use even light when taking the original, keep the phone steady, and open the downloaded file before attaching it to the application.</p></div>
         </div>
 
-        <!-- FAQ 8 -->
         <div class="faq-wrapper">
-          <h3>Is this utility free and compatible with mobile devices?</h3>
-          <div class="faq-answer">
-            <p>Yes. SSC Sign is completely free to use. It is fully responsive and compatible with all modern smartphones, tablets, and desktop browsers. You can capture a signature photo with your phone camera, upload it directly, and download the formatted result within seconds.</p>
-          </div>
+          <h3>Does SSC Sign guarantee that an upload will be accepted?</h3>
+          <div class="faq-answer"><p>No. SSC Sign is independent and cannot see the portal’s current validation rules. It helps you prepare and inspect an image; the official notification and application portal decide acceptance.</p></div>
         </div>
 
       </div>
@@ -445,14 +410,15 @@
       <div class="footer-grid">
         <div class="footer-col">
           <h4>About SSC Sign</h4>
-          <p>SSC Sign is a free, secure, and offline utility created to help competitive exam aspirants format and compress their signatures according to official guidelines.</p>
+          <p>SSC Sign is an independent set of browser-based tools for preparing application signatures and photos. Image processing happens locally on your device.</p>
         </div>
         <div class="footer-col">
           <h4>Guides</h4>
           <ul>
-            <li><a href="/ssc-photo-guide.html">SSC Photo Guide</a></li>
             <li><a href="/ssc-signature-guide.html">SSC Signature Guide</a></li>
-            <li><a href="/faq.html">Comprehensive FAQ</a></li>
+            <li><a href="/ssc-photo-formatter.html">SSC Photo Formatter</a></li>
+            <li><a href="/ssc-photo-guide.html">SSC Photo Guide</a></li>
+            <li><a href="/faq.html">FAQs</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -475,7 +441,7 @@
         Disclaimer: This website is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Staff Selection Commission (SSC) or any Indian government agency. The official website of SSC is ssc.gov.in. All product and company names are trademarks or registered trademarks of their respective holders. Use of them does not imply any affiliation with or endorsement by them.
       </div>
       <div class="footer-copy">
-        &copy; 2026 SSC Sign. Processed 100% locally.
+        &copy; 2026 SSC Sign. Image processing runs locally in your browser.
       </div>
     </footer>
 

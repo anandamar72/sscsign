@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>SSC Photo Formatter — Resize and Compress Locally | SSC Sign</title>
+  <meta name="description" content="Prepare a passport-style photo locally in your browser. Crop to a 3.5:4.5 ratio, resize, and compress a JPG for SSC application uploads without sending the image to a server." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sscsign.in/ssc-photo-formatter.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sscsign.in/ssc-photo-formatter.html" />
+  <meta property="og:title" content="SSC Photo Formatter — SSC Sign" />
+  <meta property="og:description" content="Crop, resize, and compress a passport-style photo in your browser. Your image stays on your device." />
+  <meta property="og:image" content="https://sscsign.in/og-image.png" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="SSC Sign" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QPXZW3RVF6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QPXZW3RVF6');
+  </script>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%236366f1'/><text x='50' y='68' text-anchor='middle' font-size='52' font-family='system-ui' font-weight='700' fill='white'>S</text></svg>" />
+
+  <style>
+    :root {
+      --bg: #030712;
+      --surface: rgba(17, 24, 39, 0.7);
+      --surface-card: rgba(17, 24, 39, 0.46);
+      --text: #f9fafb;
+      --text-secondary: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: linear-gradient(135deg, #6366f1, #8b5cf6);
+      --accent-hover: linear-gradient(135deg, #4f46e5, #7c3aed);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --radius: 24px;
+      --radius-sm: 14px;
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+      --font: 'Inter', -apple-system, sans-serif;
+      --font-heading: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .glow-orb-top {
+      position: fixed;
+      width: 700px;
+      height: 700px;
+      top: -300px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(139, 92, 246, 0.04) 50%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: rgba(17, 24, 39, 0.52);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-logo-sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { color: #a78bfa; }
+
+    .page-intro { text-align: center; max-width: 720px; margin: 0 auto; }
+    .eyebrow { color: #a78bfa; text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; font-weight: 800; margin-bottom: 10px; }
+    .page-intro h1 { font-family: var(--font-heading); font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .page-intro p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+
+    .tool-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr); gap: 28px; align-items: start; }
+    .glass-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; backdrop-filter: blur(20px); }
+
+    .drop-zone {
+      min-height: 165px;
+      border: 2px dashed rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 24px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .drop-zone:hover, .drop-zone.drag { border-color: #8b5cf6; background: rgba(139, 92, 246, 0.08); }
+    .drop-zone svg { width: 38px; height: 38px; color: #a78bfa; }
+    .drop-zone strong { font-family: var(--font-heading); font-size: 16px; }
+    .drop-zone span { font-size: 13px; color: var(--text-secondary); }
+
+    .controls { display: grid; gap: 18px; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .control-row { display: grid; gap: 8px; }
+    .control-label { display: flex; justify-content: space-between; gap: 12px; color: var(--text); font-size: 13px; font-weight: 700; }
+    .control-value { color: #a78bfa; font-family: var(--mono); font-size: 12px; }
+    input[type="range"] { width: 100%; accent-color: #8b5cf6; }
+
+    .preview-wrap { display: grid; place-items: center; margin-top: 24px; padding: 20px; border-radius: var(--radius-sm); background: #f5f5f4; }
+    #previewCanvas { display: block; width: min(350px, 100%); height: auto; aspect-ratio: 7 / 9; background: #fff; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); }
+    .preview-placeholder { color: #71717a; text-align: center; font-size: 13px; line-height: 1.6; max-width: 260px; }
+    .preview-placeholder[hidden] { display: none; }
+
+    .result-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .status { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(52, 211, 153, 0.09); border: 1px solid rgba(52, 211, 153, 0.18); color: var(--success); font-family: var(--mono); font-size: 12px; font-weight: 700; }
+    .status.warn { color: var(--warning); background: rgba(251, 191, 36, 0.09); border-color: rgba(251, 191, 36, 0.18); }
+    .spec { color: var(--text-secondary); font-family: var(--mono); font-size: 12px; }
+
+    .btn { width: 100%; border: 0; border-radius: var(--radius-sm); padding: 14px 18px; font-family: var(--font-heading); font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 18px; }
+    .btn-primary { color: #fff; background: var(--accent); box-shadow: 0 7px 20px rgba(99, 102, 241, 0.24); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn:disabled { cursor: not-allowed; opacity: 0.45; }
+    .secondary-link { display: block; text-align: center; margin-top: 14px; color: var(--text-secondary); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .secondary-link:hover { color: #a78bfa; }
+    .message { display: none; margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.5; color: var(--error); background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.18); }
+    .message.show { display: block; }
+
+    .sidebar { display: grid; gap: 18px; }
+    .info-card { background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .info-card h2, .info-card h3 { font-family: var(--font-heading); font-size: 16px; margin-bottom: 12px; }
+    .info-card p, .info-card li { color: var(--text-secondary); font-size: 13.5px; line-height: 1.65; }
+    .info-card p { margin-bottom: 12px; }
+    .info-card p:last-child { margin-bottom: 0; }
+    .info-card ul, .info-card ol { padding-left: 20px; display: grid; gap: 8px; }
+    .info-card a, .content-section a { color: #a78bfa; font-weight: 700; }
+    .note { border-left: 3px solid #8b5cf6; padding-left: 14px; }
+
+    .content-section { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .content-card { background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+    .content-card.wide { grid-column: 1 / -1; }
+    .content-section h2 { font-family: var(--font-heading); font-size: 20px; margin-bottom: 12px; }
+    .content-section h3 { font-family: var(--font-heading); font-size: 15px; margin: 20px 0 8px; }
+    .content-section p, .content-section li { color: var(--text-secondary); font-size: 14px; line-height: 1.75; }
+    .content-section p { margin-bottom: 12px; }
+    .content-section ul, .content-section ol { padding-left: 20px; display: grid; gap: 8px; }
+
+    .footer-section { margin-top: 12px; border-top: 1px solid var(--border); padding: 28px 0 12px; display: grid; gap: 20px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.2fr 1fr; gap: 28px; }
+    .footer-col h4 { font-family: var(--font-heading); font-size: 13px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .footer-col p, .footer-col li, .footer-col a { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+    .footer-col ul { list-style: none; display: grid; gap: 6px; }
+    .footer-col a { text-decoration: none; }
+    .footer-col a:hover { color: #a78bfa; }
+    .footer-disclaimer { color: rgba(161, 161, 170, 0.65); font-size: 11px; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px; }
+    .footer-copy { color: rgba(161, 161, 170, 0.55); text-align: center; font-size: 12px; }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 860px) {
+      .tool-grid, .content-section { grid-template-columns: 1fr; }
+      .content-card.wide { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 20px 14px; }
+      .nav-bar { flex-direction: column; gap: 14px; text-align: center; }
+      .nav-links { justify-content: center; gap: 10px 15px; }
+      .glass-card { padding: 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb-top" aria-hidden="true"></div>
+
+  <div class="page-container">
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <a href="/" class="nav-brand"><span class="brand-logo-sm">S</span><span>SSC Sign</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/ssc-signature-guide.html">Signature Guide</a>
+        <a href="/ssc-photo-formatter.html" class="active">Photo Tool</a>
+        <a href="/ssc-photo-guide.html">Photo Guide</a>
+        <a href="/faq.html">FAQs</a>
+        <a href="/about.html">About</a>
+      </div>
+    </nav>
+
+    <header class="page-intro">
+      <div class="eyebrow">Local browser tool</div>
+      <h1>Prepare a passport-style photo for an SSC application</h1>
+      <p>Crop your image to a portrait ratio, adjust the framing, and export a JPG on your own device. This tool provides a practical starting point; the active exam notification always takes priority over the example settings shown here.</p>
+    </header>
+
+    <div class="tool-grid">
+      <main class="glass-card">
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Choose a photo">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2.5M12 4v11m0-11L8 8m4-4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.2" opacity=".35"/></svg>
+          <strong>Choose a photo</strong>
+          <span>Tap to browse, drag and drop, or paste an image</span>
+        </div>
+        <input id="fileInput" type="file" accept="image/*" hidden />
+
+        <div class="controls" id="controls" hidden>
+          <div class="control-row">
+            <div class="control-label"><label for="zoom">Zoom</label><span class="control-value" id="zoomValue">100%</span></div>
+            <input id="zoom" type="range" min="100" max="180" step="1" value="100" />
+          </div>
+          <div class="control-row">
+            <div class="control-label"><label for="vertical">Vertical position</label><span class="control-value" id="verticalValue">0%</span></div>
+            <input id="vertical" type="range" min="-30" max="30" step="1" value="0" />
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <canvas id="previewCanvas" width="350" height="450" aria-label="Photo preview"></canvas>
+          <p class="preview-placeholder" id="previewPlaceholder">Your 350 × 450 pixel preview will appear here after you choose an image.</p>
+        </div>
+
+        <div class="result-line">
+          <span class="status" id="status">Waiting for an image</span>
+          <span class="spec" id="spec">JPG · 350 × 450 px</span>
+        </div>
+        <button class="btn btn-primary" id="download" type="button" disabled>Download formatted photo</button>
+        <a class="secondary-link" href="/ssc-photo-guide.html">Read the photo preparation guide</a>
+        <div class="message" id="message" role="alert"></div>
+      </main>
+
+      <aside class="sidebar">
+        <section class="info-card">
+          <h2>Example settings</h2>
+          <p>Many SSC upload instructions use a portrait photo around a 3.5:4.5 ratio and a small JPG file. Exact file-size, pixel, background, and capture rules differ by exam and application flow.</p>
+          <p class="note">Check the active notification before you upload. If the form uses live photo capture, a pre-edited image may not be accepted.</p>
+          <p><a href="https://ssc.gov.in/" target="_blank" rel="noopener">Open the official SSC website</a></p>
+        </section>
+        <section class="info-card">
+          <h3>What this tool does</h3>
+          <ol>
+            <li>Creates a 3.5:4.5 portrait crop without stretching the face.</li>
+            <li>Lets you adjust zoom and vertical framing before export.</li>
+            <li>Resizes the canvas to 350 × 450 pixels and searches for a usable JPG quality.</li>
+            <li>Shows the output size so you can compare it with your notification.</li>
+          </ol>
+        </section>
+        <section class="info-card">
+          <h3>Privacy note</h3>
+          <p>The selected image is read by your browser and drawn to a local canvas. It is not uploaded by this page or stored in a site database. Your browser may still load fonts and send ordinary page-usage analytics.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="content-section" aria-label="Photo preparation information">
+      <article class="content-card">
+        <h2>Take the original photo carefully</h2>
+        <p>A formatter can resize and compress an image, but it cannot repair a face that is hidden, heavily blurred, or lit with a strong shadow. Start with a recent, front-facing photograph and leave a little space around the head and shoulders.</p>
+        <ul>
+          <li>Use even light and a plain, uncluttered background.</li>
+          <li>Keep the camera at eye level and look directly at the lens.</li>
+          <li>Follow the notification for glasses, head coverings, expression, and whether a live capture is required.</li>
+        </ul>
+      </article>
+      <article class="content-card">
+        <h2>Check before uploading</h2>
+        <p>Open the downloaded file once after saving it. Confirm that the face is sharp, the crop has not cut off the head or shoulders, and the file extension is JPG/JPEG.</p>
+        <ul>
+          <li>Compare the file size with the exact range in the application form.</li>
+          <li>Do not assume 350 × 450 pixels or any one size range applies to every SSC exam.</li>
+          <li>Keep the original image until the application is submitted successfully.</li>
+        </ul>
+      </article>
+      <article class="content-card wide">
+        <h2>Why the tool reports a warning</h2>
+        <p>Photographs contain much more detail than signatures, so some images cannot reach a small target range without visible quality loss. When that happens, the tool leaves the highest-quality result it can produce and asks you to compare the size yourself. That is more honest than claiming that a file will be accepted by a government portal.</p>
+        <p>For the full workflow, see the <a href="/ssc-photo-guide.html">SSC photo guide</a>. For signatures, use the <a href="/">signature formatter</a> and review the <a href="/ssc-signature-guide.html">signature guide</a>.</p>
+      </article>
+    </section>
+
+    <footer class="footer-section">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>About SSC Sign</h4><p>Independent, browser-based tools for preparing common SSC application images. No account is required and image processing stays on your device.</p></div>
+        <div class="footer-col"><h4>Tools</h4><ul><li><a href="/">Signature Formatter</a></li><li><a href="/ssc-photo-formatter.html">Photo Formatter</a></li></ul></div>
+        <div class="footer-col"><h4>Guides</h4><ul><li><a href="/ssc-signature-guide.html">Signature Guide</a></li><li><a href="/ssc-photo-guide.html">Photo Guide</a></li><li><a href="/faq.html">FAQs</a></li></ul></div>
+        <div class="footer-col"><h4>Information</h4><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li></ul></div>
+      </div>
+      <div class="footer-disclaimer">SSC Sign is independent and is not affiliated with, endorsed by, or officially connected with the Staff Selection Commission or any government agency. Always use the active official notification as the final authority.</div>
+      <div class="footer-copy">&copy; 2026 SSC Sign. Image processing runs locally in your browser.</div>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    (() => {
+      const dropZone = document.getElementById("dropZone");
+      const fileInput = document.getElementById("fileInput");
+      const controls = document.getElementById("controls");
+      const zoom = document.getElementById("zoom");
+      const vertical = document.getElementById("vertical");
+      const zoomValue = document.getElementById("zoomValue");
+      const verticalValue = document.getElementById("verticalValue");
+      const canvas = document.getElementById("previewCanvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const placeholder = document.getElementById("previewPlaceholder");
+      const status = document.getElementById("status");
+      const spec = document.getElementById("spec");
+      const download = document.getElementById("download");
+      const message = document.getElementById("message");
+
+      let sourceImage = null;
+      let outputBlob = null;
+      let outputUrl = null;
+      let renderTimer = null;
+
+      const showError = (text) => {
+        message.textContent = text;
+        message.classList.add("show");
+      };
+
+      const clearError = () => {
+        message.textContent = "";
+        message.classList.remove("show");
+      };
+
+      const formatKB = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
+
+      const loadImage = (file) => new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(image);
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("This image could not be read by the browser."));
+        };
+        image.src = url;
+      });
+
+      const toBlob = (quality) => new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+
+      async function findOutputBlob() {
+        const minBytes = 20 * 1024;
+        const maxBytes = 50 * 1024;
+        let low = 0.08;
+        let high = 0.96;
+        let best = await toBlob(high);
+        let smallest = best;
+
+        for (let i = 0; i < 9; i += 1) {
+          const quality = (low + high) / 2;
+          const candidate = await toBlob(quality);
+          if (!candidate) continue;
+          if (!smallest || candidate.size < smallest.size) smallest = candidate;
+          if (candidate.size > maxBytes) {
+            high = quality;
+          } else {
+            best = candidate;
+            low = quality;
+          }
+        }
+
+        const output = best && best.size <= maxBytes ? best : smallest;
+        return { blob: output, inRange: output && output.size >= minBytes && output.size <= maxBytes };
+      }
+
+      function drawPreview() {
+        if (!sourceImage) return;
+        const targetRatio = canvas.width / canvas.height;
+        const imageRatio = sourceImage.width / sourceImage.height;
+        const coverScale = imageRatio > targetRatio ? canvas.height / sourceImage.height : canvas.width / sourceImage.width;
+        const scale = coverScale * (Number(zoom.value) / 100);
+        const width = sourceImage.width * scale;
+        const height = sourceImage.height * scale;
+        const x = (canvas.width - width) / 2;
+        const movement = Number(vertical.value) / 100 * canvas.height;
+        const y = (canvas.height - height) / 2 + movement;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(sourceImage, x, y, width, height);
+      }
+
+      async function render() {
+        drawPreview();
+        outputBlob = null;
+        download.disabled = true;
+        status.className = "status";
+        status.textContent = "Preparing JPG…";
+        spec.textContent = "JPG · 350 × 450 px";
+        const result = await findOutputBlob();
+        outputBlob = result.blob;
+        if (!outputBlob) {
+          status.className = "status warn";
+          status.textContent = "Could not export";
+          showError("Your browser could not create a JPEG from this image. Try another file.");
+          return;
+        }
+        status.className = result.inRange ? "status" : "status warn";
+        status.textContent = result.inRange ? `Ready · ${formatKB(outputBlob.size)}` : `Check size · ${formatKB(outputBlob.size)}`;
+        spec.textContent = `JPG · 350 × 450 px · ${formatKB(outputBlob.size)}`;
+        download.disabled = false;
+        if (!result.inRange) {
+          showError("This result is outside the example 20–50 KB range. Compare it with the exact requirement in your active notification before uploading.");
+        } else {
+          clearError();
+        }
+      }
+
+      function scheduleRender() {
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(render, 80);
+      }
+
+      async function acceptFile(file) {
+        clearError();
+        if (!file || !file.type.startsWith("image/")) {
+          showError("Please choose a JPG, PNG, HEIC, or another image file that your browser can open.");
+          return;
+        }
+        try {
+          sourceImage = await loadImage(file);
+          controls.hidden = false;
+          placeholder.hidden = true;
+          zoom.value = "100";
+          vertical.value = "0";
+          zoomValue.textContent = "100%";
+          verticalValue.textContent = "0%";
+          await render();
+        } catch (error) {
+          sourceImage = null;
+          showError(error.message);
+        }
+      }
+
+      dropZone.addEventListener("click", () => fileInput.click());
+      dropZone.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          fileInput.click();
+        }
+      });
+      dropZone.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        dropZone.classList.add("drag");
+      });
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag"));
+      dropZone.addEventListener("drop", (event) => {
+        event.preventDefault();
+        dropZone.classList.remove("drag");
+        acceptFile(event.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener("change", () => acceptFile(fileInput.files[0]));
+      [zoom, vertical].forEach((input) => input.addEventListener("input", () => {
+        zoomValue.textContent = `${zoom.value}%`;
+        verticalValue.textContent = `${vertical.value}%`;
+        scheduleRender();
+      }));
+      window.addEventListener("paste", (event) => {
+        const item = Array.from(event.clipboardData.items).find((entry) => entry.type.startsWith("image/"));
+        if (item) acceptFile(item.getAsFile());
+      });
+      download.addEventListener("click", () => {
+        if (!outputBlob) return;
+        if (outputUrl) URL.revokeObjectURL(outputUrl);
+        outputUrl = URL.createObjectURL(outputBlob);
+        const link = document.createElement("a");
+        link.href = outputUrl;
+        link.download = "ssc-photo.jpg";
+        link.click();
+      });
+    })();
+  </script>
+</body>
+</html>
