@@ -1,0 +1,25 @@
+{
+  "name": "SSC Signature Formatter — 10 to 20 KB",
+  "short_name": "SSC Sign",
+  "description": "Fast, 100% private in-browser signature formatter for SSC CGL, SSC GD, CHSL, MTS, and Stenographer exams. Guaranteed 10–20 KB, 300 DPI.",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "background_color": "#0d0e10",
+  "theme_color": "#0d0e10",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": [
+    "utilities",
+    "education",
+    "productivity"
+  ],
+  "lang": "en-IN"
+}
