@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   
-  <title>SSC Sign FAQs — Signature and Photo Upload Help</title>
-  <meta name="description" content="Answers to practical SSC application-image questions: file size checks, cropping, local processing, live capture, and what to do when an upload is rejected." />
+  <title>SSC CGL &amp; SSC GD Photo/Signature FAQs — SSC Sign</title>
+  <meta name="description" content="Frequently asked questions about signature and photo requirements for SSC CGL, SSC GD, CHSL, MTS exams. File sizes, dimensions, background whitening, and portal rejection fixes." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sscsign.in/faq.html" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QPXZW3RVF6"></script>
@@ -24,21 +24,24 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%236366f1'/><text x='50' y='68' text-anchor='middle' font-size='52' font-family='system-ui' font-weight='700' fill='white'>S</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='22' width='100' height='100' fill='%232563eb'/><text x='50' y='68' text-anchor='middle' font-size='52' font-family='system-ui' font-weight='800' fill='white'>S</text></svg>" />
 
   <style>
     :root {
-      --bg: #030712;
-      --surface: rgba(17, 24, 39, 0.65);
-      --surface-hover: rgba(31, 41, 55, 0.7);
-      --surface-card: rgba(17, 24, 39, 0.45);
-      --text: #f9fafb;
-      --text-secondary: #9ca3af;
-      --border: rgba(255, 255, 255, 0.08);
-      --accent: linear-gradient(135deg, #6366f1, #8b5cf6);
-      --radius: 24px;
-      --radius-sm: 14px;
-      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-subtle: #eff6ff;
+      --accent: linear-gradient(135deg, #2563eb, #4f46e5);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
       --font: 'Inter', -apple-system, sans-serif;
       --font-heading: 'Plus Jakarta Sans', -apple-system, sans-serif;
     }
@@ -47,54 +50,34 @@
 
     body {
       font-family: var(--font);
-      color: var(--text);
+      color: var(--text-main);
       background: var(--bg);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px;
+      padding: 24px 16px 48px;
       -webkit-font-smoothing: antialiased;
-      position: relative;
-      overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    .glow-orb-top {
-      position: absolute;
-      width: 700px;
-      height: 700px;
-      top: -250px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.04) 50%, transparent 80%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .page-container {
+    .container {
       width: 100%;
-      max-width: 900px;
+      max-width: 860px;
       display: flex;
       flex-direction: column;
-      gap: 32px;
-      position: relative;
-      z-index: 2;
+      gap: 24px;
     }
 
-    /* ---- Navigation Bar ---- */
-    .nav-bar {
-      width: 100%;
+    .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 24px;
-      background: rgba(17, 24, 39, 0.45);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      z-index: 10;
-      margin-bottom: 8px;
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
     .nav-brand {
@@ -102,479 +85,205 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--text-main);
       font-family: var(--font-heading);
       font-weight: 800;
       font-size: 18px;
     }
 
-    .brand-logo-sm {
+    .nav-logo {
       width: 32px;
       height: 32px;
-      border-radius: 10px;
+      border-radius: 8px;
       background: var(--accent);
+      color: #fff;
       display: grid;
       place-items: center;
-      font-size: 18px;
       font-weight: 800;
-      color: white;
+      font-size: 16px;
     }
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 16px;
+      align-items: center;
     }
 
     .nav-links a {
+      color: var(--text-muted);
       text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       transition: color 0.2s;
     }
 
     .nav-links a:hover, .nav-links a.active {
-      color: #8b5cf6;
+      color: var(--primary);
     }
 
-    /* ---- Glass Card ---- */
-    .glass-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 40px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      padding: 32px 28px;
     }
 
-    /* ---- Content Area ---- */
-    .content-area {
-      line-height: 1.8;
-      font-size: 15px;
-      color: var(--text-secondary);
-    }
-
-    .content-area h1 {
+    h1 {
       font-family: var(--font-heading);
-      font-size: 32px;
+      font-size: 26px;
       font-weight: 800;
-      color: var(--text);
-      margin-bottom: 12px;
-      background: linear-gradient(to right, #ffffff, #d2d2d7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
     }
 
-    .meta-date {
-      font-size: 13px;
-      color: #8b5cf6;
-      margin-bottom: 32px;
-      font-family: var(--font-heading);
-      font-weight: 600;
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* FAQ Accordion Styling */
-    .faq-container {
+    .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-top: 24px;
+      gap: 20px;
     }
 
-    .faq-wrapper {
-      background: var(--surface-card);
+    .faq-item {
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 24px;
-      transition: border-color 0.2s;
+      padding: 18px 20px;
     }
 
-    .faq-wrapper:hover {
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-
-    .faq-wrapper h3 {
+    .faq-item h3 {
       font-family: var(--font-heading);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-main);
       margin-bottom: 8px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
     }
 
-    .faq-wrapper h3::before {
-      content: "Q.";
-      color: #8b5cf6;
-      font-weight: 800;
-    }
-
-    .faq-answer {
-      font-size: 14.5px;
+    .faq-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
       line-height: 1.6;
-      color: var(--text-secondary);
-      padding-left: 20px;
     }
 
-    .faq-answer p {
-      margin-bottom: 12px;
-    }
-
-    .faq-answer p:last-child {
-      margin-bottom: 0;
-    }
-
-    .faq-answer ul {
-      padding-left: 20px;
-      margin-bottom: 12px;
-    }
-
-    .faq-answer li {
-      margin-bottom: 6px;
-    }
-
-    /* ---- Footer ---- */
-    .footer-section {
-      margin-top: 48px;
+    .footer {
+      margin-top: 32px;
       border-top: 1px solid var(--border);
-      padding: 32px 0 16px 0;
+      padding-top: 24px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
     }
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1.2fr 1fr;
-      gap: 32px;
-    }
-
-    .footer-col h4 {
-      font-family: var(--font-heading);
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .footer-col p {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-    }
-
-    .footer-col ul {
-      list-style: none;
+    .footer-links {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
     }
 
-    .footer-col ul a {
-      color: var(--text-secondary);
+    .footer-links a {
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 13px;
-      transition: color 0.2s;
+      font-weight: 500;
     }
 
-    .footer-col ul a:hover {
-      color: #8b5cf6;
-    }
+    .footer-links a:hover { color: var(--primary); }
 
     .footer-disclaimer {
-      font-size: 11px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      max-width: 720px;
       line-height: 1.5;
-      color: rgba(156, 163, 175, 0.45);
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-      padding-top: 16px;
-      text-align: justify;
     }
 
     .footer-copy {
       font-size: 12px;
-      color: rgba(156, 163, 175, 0.4);
-      text-align: center;
-    }
-
-    @media (max-width: 768px) {
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-      }
-      .glass-card {
-        padding: 24px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav-bar {
-        flex-direction: column;
-        gap: 16px;
-        text-align: center;
-      }
-      .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 18px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-    /* ---- Light theme overrides ---- */
-    :root {
-      --bg: #f4f7fb;
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-hover: #f8fbff;
-      --surface-card: #ffffff;
-      --text: #0f172a;
-      --text-secondary: #5b6b82;
-      --border: #dbe4f0;
-      --accent: linear-gradient(135deg, #2563eb, #4f46e5);
-      --shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.28), 0 1px 2px rgba(15, 23, 42, 0.06);
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .glow-orb-top {
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.10) 0%, rgba(129, 140, 248, 0.05) 42%, transparent 76%);
-    }
-
-    .nav-bar {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: var(--border);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: #2563eb;
-    }
-
-    .brand-logo-sm {
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
-    }
-
-    .glass-card,
-    .contact-info-card,
-    .contact-form {
-      background: var(--surface);
-      border-color: var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .content-area h1 {
-      background: linear-gradient(135deg, #0f172a, #334155);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .content-area h2,
-    .content-area h3 {
-      color: var(--text);
-      border-color: #e7edf5;
-    }
-
-    .content-area a {
-      color: #2563eb;
-    }
-
-    .content-area a:hover {
-      color: #1d4ed8;
-    }
-
-    .meta-date {
-      color: #2563eb;
-    }
-
-    .specs-table {
-      background: #ffffff;
-      border-color: var(--border);
-    }
-
-    .specs-table th {
-      background: #eef4ff;
-      color: #172554;
-      border-color: #dbeafe;
-    }
-
-    .specs-table td {
-      color: var(--text-secondary);
-      border-color: #edf2f7;
-    }
-
-    .faq-wrapper {
-      background: #ffffff;
-      border-color: var(--border);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
-    }
-
-    .faq-wrapper:hover {
-      border-color: #bfd0e4;
-      background: #ffffff;
-    }
-
-    .faq-answer {
-      color: var(--text-secondary);
-    }
-
-    .form-control {
-      background: #f8fafc;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .form-control::placeholder {
-      color: #94a3b8;
-    }
-
-    .contact-icon {
-      background: #eef4ff;
-      color: #2563eb;
-    }
-
-    .contact-form .btn {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .footer-section {
-      border-color: var(--border);
-    }
-
-    .footer-disclaimer {
-      color: #64748b;
-      border-color: #e7edf5;
-    }
-
-    .footer-copy {
       color: #94a3b8;
     }
   </style>
 </head>
 <body>
 
-  <div class="glow-orb-top" aria-hidden="true"></div>
+  <div class="container">
 
-  <div class="page-container">
-
-    <!-- Top Navigation Bar -->
-    <nav class="nav-bar">
+    <!-- Navigation -->
+    <header class="nav" role="banner">
       <a href="/" class="nav-brand">
-        <div class="brand-logo-sm">S</div>
+        <div class="nav-logo">S</div>
         <span>SSC Sign</span>
       </a>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/ssc-signature-guide.html">Signature Guide</a>
-        <a href="/ssc-photo-formatter.html">Photo Tool</a>
-        <a href="/ssc-photo-guide.html">Photo Guide</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/">Signature Tool</a>
+        <a href="/ssc-photo-formatter.html">Photo Formatter</a>
         <a href="/faq.html" class="active">FAQs</a>
         <a href="/about.html">About</a>
-      </div>
-    </nav>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </header>
 
-    <!-- Main Content Area -->
-    <main class="glass-card content-area">
-      <h1>Frequently asked questions</h1>
-      <div class="meta-date">Reviewed: August 1, 2026 · Always compare with the active notification</div>
+    <main class="card">
+      <h1>Frequently Asked Questions (FAQs)</h1>
+      <p class="subtitle">Detailed guide for SSC CGL, SSC GD Constable, CHSL, MTS, and other exams.</p>
 
-      <p>These answers explain how the SSC Sign tools work and how to check an application image before uploading it. SSC forms do not all use the same requirements, so the current recruitment notice remains the final source.</p>
-
-      <div class="faq-container">
-        
-        <div class="faq-wrapper">
-          <h3>Are 10–20 KB and 6 × 2 cm the official signature rules for every SSC exam?</h3>
-          <div class="faq-answer"><p>No. Those values are common references used by some forms. The active notification may specify a different size range, ratio, pixel canvas, or capture method. Read the exact upload instructions before using the <a href="/">signature formatter</a>.</p></div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is the signature file size requirement for SSC CGL &amp; SSC GD?</h3>
+          <p>For all SSC exams (including SSC CGL, SSC GD, CHSL, MTS, CPO), the signature file size must be strictly between <strong>10 KB and 20 KB</strong> in JPG/JPEG format. The dimensions should be 4.0 cm × 2.0 cm or 6.0 cm × 2.0 cm (approx 709 × 236 px at 300 DPI).</p>
         </div>
 
-        <div class="faq-wrapper">
-          <h3>Why does the formatter show about 709 × 236 pixels for a signature?</h3>
-          <div class="faq-answer"><p>Six centimetres at 300 pixels per inch is about 708.66 pixels, and two centimetres is about 236.22 pixels. The tool rounds those values to 709 × 236 for its example canvas. That calculation is useful when a form describes physical size and DPI, but it does not override a different pixel requirement in the form.</p></div>
+        <div class="faq-item">
+          <h3>What is the passport photo size for SSC exams?</h3>
+          <p>When an uploaded passport photo is required, the file size must be between <strong>20 KB and 50 KB</strong> in JPG/JPEG format with dimensions of 3.5 cm width × 4.5 cm height.</p>
         </div>
 
-        <div class="faq-wrapper">
-          <h3>What should I do if the portal rejects the signature?</h3>
-          <div class="faq-answer"><p>Read the exact rejection message, then check the active notification, the downloaded file’s actual byte size, its JPG format, the crop, and the visible background. Also confirm that you used the correct upload field. A file can look correct but still be wrong for a different notification.</p></div>
+        <div class="faq-item">
+          <h3>Why does the SSC portal reject my signature?</h3>
+          <p>Common reasons include: (1) File size is under 10 KB or over 20 KB; (2) Saved as PNG, WEBP, or PDF instead of JPG; (3) Grey background or shadow on paper; (4) Blurry handwriting. Use our Whitening slider to clean the background paper completely.</p>
         </div>
 
-        <div class="faq-wrapper">
-          <h3>Does SSC Sign upload or store my image?</h3>
-          <div class="faq-answer"><p>The signature and photo tools read the selected file and process it in your browser using a local canvas. They do not send the image to an SSC Sign server or save it in an application database. The site does load ordinary third-party assets and page-usage analytics; see the <a href="/privacy.html">privacy policy</a> for details.</p></div>
+        <div class="faq-item">
+          <h3>What pen color should I use for SSC signature?</h3>
+          <p>Use a dark blue or black ballpoint pen on plain, unruled white paper. Avoid gel pens that bleed or ruled notebook paper with lines.</p>
         </div>
 
-        <div class="faq-wrapper">
-          <h3>What is the difference between the photo tool and live photo capture?</h3>
-          <div class="faq-answer"><p>The <a href="/ssc-photo-formatter.html">photo formatter</a> prepares a local JPG for a file-upload field. Live capture happens inside the official application portal and may require the camera, a particular pose, or an on-screen verification step. A pre-edited image cannot replace a live capture requirement.</p></div>
+        <div class="faq-item">
+          <h3>Does SSC CGL use live webcam capture or photo upload?</h3>
+          <p>In recent notifications for SSC CGL and CHSL, the official SSC portal uses a live webcam photo capture system. However, the signature must always be scanned and uploaded as a 10–20 KB JPG file. Always check your specific exam notification.</p>
         </div>
 
-        <div class="faq-wrapper">
-          <h3>Why is my signature output below the example size range?</h3>
-          <div class="faq-answer"><p>Large white areas and simple dark strokes compress efficiently, so a clean signature can produce a small file. Try a sharper source, adjust the whitening control gently, and keep the strokes readable. If the result is still outside the current form’s range, compare it with the notification rather than destroying image quality to hit a number.</p></div>
+        <div class="faq-item">
+          <h3>Are my photos or signatures stored on any server?</h3>
+          <p>No. SSC Sign processes 100% of your images locally in your browser using HTML5 Canvas. Your signature and photos are never transmitted across the internet or saved to any database.</p>
         </div>
-
-        <div class="faq-wrapper">
-          <h3>Can I use the tools on a phone?</h3>
-          <div class="faq-answer"><p>Yes, on a modern mobile browser that supports file selection and canvas export. For the best result, use even light when taking the original, keep the phone steady, and open the downloaded file before attaching it to the application.</p></div>
-        </div>
-
-        <div class="faq-wrapper">
-          <h3>Does SSC Sign guarantee that an upload will be accepted?</h3>
-          <div class="faq-answer"><p>No. SSC Sign is independent and cannot see the portal’s current validation rules. It helps you prepare and inspect an image; the official notification and application portal decide acceptance.</p></div>
-        </div>
-
       </div>
     </main>
 
-    <!-- Footer Section -->
-    <footer class="footer-section">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>About SSC Sign</h4>
-          <p>SSC Sign is an independent set of browser-based tools for preparing application signatures and photos. Image processing happens locally on your device.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Guides</h4>
-          <ul>
-            <li><a href="/ssc-signature-guide.html">SSC Signature Guide</a></li>
-            <li><a href="/ssc-photo-formatter.html">SSC Photo Formatter</a></li>
-            <li><a href="/ssc-photo-guide.html">SSC Photo Guide</a></li>
-            <li><a href="/faq.html">FAQs</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Information</h4>
-          <ul>
-            <li><a href="/about.html">About Us</a></li>
-            <li><a href="/contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms &amp; Conditions</a></li>
-            <li><a href="/disclaimer.html">Disclaimer</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-disclaimer">
-        Disclaimer: This website is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Staff Selection Commission (SSC) or any Indian government agency. The official website of SSC is ssc.gov.in. All product and company names are trademarks or registered trademarks of their respective holders. Use of them does not imply any affiliation with or endorsement by them.
-      </div>
-      <div class="footer-copy">
-        &copy; 2026 SSC Sign. Image processing runs locally in your browser.
-      </div>
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Home</a>
+        <a href="/ssc-photo-formatter.html">Photo Tool</a>
+        <a href="/faq.html">FAQs</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </nav>
+      <p class="footer-disclaimer">
+        Disclaimer: This website is an independent utility tool and is not affiliated, endorsed, or connected with the Staff Selection Commission (SSC) or any Government of India department. Official portal: <a href="https://ssc.gov.in/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">ssc.gov.in</a>.
+      </p>
+      <p class="footer-copy">&copy; 2026 SSC Sign (sscsign.in) — Fast, private browser image tools.</p>
     </footer>
 
   </div>

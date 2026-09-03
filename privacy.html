@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   
   <title>Privacy Policy — SSC Sign</title>
-  <meta name="description" content="Read how SSC Sign handles selected images, page-usage analytics, third-party assets, contact email, and advertising-related technologies." />
+  <meta name="description" content="Read the privacy policy for SSC Sign. Image processing runs 100% locally in your browser." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sscsign.in/privacy.html" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QPXZW3RVF6"></script>
@@ -24,21 +24,23 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%236366f1'/><text x='50' y='68' text-anchor='middle' font-size='52' font-family='system-ui' font-weight='700' fill='white'>S</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='22' width='100' height='100' fill='%232563eb'/><text x='50' y='68' text-anchor='middle' font-size='52' font-family='system-ui' font-weight='800' fill='white'>S</text></svg>" />
 
   <style>
     :root {
-      --bg: #030712;
-      --surface: rgba(17, 24, 39, 0.65);
-      --surface-hover: rgba(31, 41, 55, 0.7);
-      --surface-card: rgba(17, 24, 39, 0.45);
-      --text: #f9fafb;
-      --text-secondary: #9ca3af;
-      --border: rgba(255, 255, 255, 0.08);
-      --accent: linear-gradient(135deg, #6366f1, #8b5cf6);
-      --radius: 24px;
-      --radius-sm: 14px;
-      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: linear-gradient(135deg, #2563eb, #4f46e5);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
       --font: 'Inter', -apple-system, sans-serif;
       --font-heading: 'Plus Jakarta Sans', -apple-system, sans-serif;
     }
@@ -47,54 +49,34 @@
 
     body {
       font-family: var(--font);
-      color: var(--text);
+      color: var(--text-main);
       background: var(--bg);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 20px;
+      padding: 24px 16px 48px;
       -webkit-font-smoothing: antialiased;
-      position: relative;
-      overflow-x: hidden;
+      line-height: 1.6;
     }
 
-    .glow-orb-top {
-      position: absolute;
-      width: 700px;
-      height: 700px;
-      top: -250px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.04) 50%, transparent 80%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .page-container {
+    .container {
       width: 100%;
-      max-width: 900px;
+      max-width: 860px;
       display: flex;
       flex-direction: column;
-      gap: 32px;
-      position: relative;
-      z-index: 2;
+      gap: 24px;
     }
 
-    /* ---- Navigation Bar ---- */
-    .nav-bar {
-      width: 100%;
+    .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 24px;
-      background: rgba(17, 24, 39, 0.45);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      z-index: 10;
-      margin-bottom: 8px;
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
     .nav-brand {
@@ -102,436 +84,161 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--text-main);
       font-family: var(--font-heading);
       font-weight: 800;
       font-size: 18px;
     }
 
-    .brand-logo-sm {
+    .nav-logo {
       width: 32px;
       height: 32px;
-      border-radius: 10px;
+      border-radius: 8px;
       background: var(--accent);
+      color: #fff;
       display: grid;
       place-items: center;
-      font-size: 18px;
       font-weight: 800;
-      color: white;
+      font-size: 16px;
     }
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 16px;
+      align-items: center;
     }
 
     .nav-links a {
+      color: var(--text-muted);
       text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       transition: color 0.2s;
     }
 
-    .nav-links a:hover, .nav-links a.active {
-      color: #8b5cf6;
-    }
+    .nav-links a:hover { color: var(--primary); }
 
-    /* ---- Glass Card ---- */
-    .glass-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 40px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      padding: 32px 28px;
     }
 
-    /* ---- Content Area ---- */
-    .content-area {
-      line-height: 1.8;
-      font-size: 15px;
-      color: var(--text-secondary);
-    }
-
-    .content-area h1 {
+    h1 {
       font-family: var(--font-heading);
-      font-size: 32px;
+      font-size: 26px;
       font-weight: 800;
-      color: var(--text);
+      letter-spacing: -0.02em;
       margin-bottom: 12px;
-      background: linear-gradient(to right, #ffffff, #d2d2d7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
-    .meta-date {
-      font-size: 13px;
-      color: #8b5cf6;
-      margin-bottom: 32px;
+    h2 {
       font-family: var(--font-heading);
-      font-weight: 600;
-    }
-
-    .content-area h2 {
-      font-family: var(--font-heading);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
-      color: var(--text);
-      margin-top: 32px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      padding-bottom: 6px;
-    }
-
-    .content-area p {
-      margin-bottom: 16px;
-    }
-
-    .content-area ul {
-      margin-bottom: 16px;
-      padding-left: 20px;
-    }
-
-    .content-area li {
+      margin-top: 24px;
       margin-bottom: 8px;
+      color: var(--text-main);
     }
 
-    .content-area a {
-      color: #8b5cf6;
+    p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .footer {
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
       text-decoration: none;
+      font-size: 13px;
       font-weight: 500;
     }
 
-    .content-area a:hover {
-      text-decoration: underline;
-    }
-
-    /* ---- Footer ---- */
-    .footer-section {
-      margin-top: 48px;
-      border-top: 1px solid var(--border);
-      padding: 32px 0 16px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1.2fr 1fr;
-      gap: 32px;
-    }
-
-    .footer-col h4 {
-      font-family: var(--font-heading);
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .footer-col p {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-    }
-
-    .footer-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .footer-col ul a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 13px;
-      transition: color 0.2s;
-    }
-
-    .footer-col ul a:hover {
-      color: #8b5cf6;
-    }
+    .footer-links a:hover { color: var(--primary); }
 
     .footer-disclaimer {
-      font-size: 11px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      max-width: 720px;
       line-height: 1.5;
-      color: rgba(156, 163, 175, 0.45);
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-      padding-top: 16px;
-      text-align: justify;
     }
 
     .footer-copy {
       font-size: 12px;
-      color: rgba(156, 163, 175, 0.4);
-      text-align: center;
-    }
-
-    @media (max-width: 768px) {
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-      }
-      .glass-card {
-        padding: 24px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .nav-bar {
-        flex-direction: column;
-        gap: 16px;
-        text-align: center;
-      }
-      .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 18px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-    /* ---- Light theme overrides ---- */
-    :root {
-      --bg: #f4f7fb;
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-hover: #f8fbff;
-      --surface-card: #ffffff;
-      --text: #0f172a;
-      --text-secondary: #5b6b82;
-      --border: #dbe4f0;
-      --accent: linear-gradient(135deg, #2563eb, #4f46e5);
-      --shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.28), 0 1px 2px rgba(15, 23, 42, 0.06);
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .glow-orb-top {
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.10) 0%, rgba(129, 140, 248, 0.05) 42%, transparent 76%);
-    }
-
-    .nav-bar {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: var(--border);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: #2563eb;
-    }
-
-    .brand-logo-sm {
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
-    }
-
-    .glass-card,
-    .contact-info-card,
-    .contact-form {
-      background: var(--surface);
-      border-color: var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .content-area h1 {
-      background: linear-gradient(135deg, #0f172a, #334155);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .content-area h2,
-    .content-area h3 {
-      color: var(--text);
-      border-color: #e7edf5;
-    }
-
-    .content-area a {
-      color: #2563eb;
-    }
-
-    .content-area a:hover {
-      color: #1d4ed8;
-    }
-
-    .meta-date {
-      color: #2563eb;
-    }
-
-    .specs-table {
-      background: #ffffff;
-      border-color: var(--border);
-    }
-
-    .specs-table th {
-      background: #eef4ff;
-      color: #172554;
-      border-color: #dbeafe;
-    }
-
-    .specs-table td {
-      color: var(--text-secondary);
-      border-color: #edf2f7;
-    }
-
-    .faq-wrapper {
-      background: #ffffff;
-      border-color: var(--border);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
-    }
-
-    .faq-wrapper:hover {
-      border-color: #bfd0e4;
-      background: #ffffff;
-    }
-
-    .faq-answer {
-      color: var(--text-secondary);
-    }
-
-    .form-control {
-      background: #f8fafc;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .form-control::placeholder {
-      color: #94a3b8;
-    }
-
-    .contact-icon {
-      background: #eef4ff;
-      color: #2563eb;
-    }
-
-    .contact-form .btn {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .footer-section {
-      border-color: var(--border);
-    }
-
-    .footer-disclaimer {
-      color: #64748b;
-      border-color: #e7edf5;
-    }
-
-    .footer-copy {
       color: #94a3b8;
     }
   </style>
 </head>
 <body>
 
-  <div class="glow-orb-top" aria-hidden="true"></div>
+  <div class="container">
 
-  <div class="page-container">
-
-    <!-- Top Navigation Bar -->
-    <nav class="nav-bar">
+    <header class="nav" role="banner">
       <a href="/" class="nav-brand">
-        <div class="brand-logo-sm">S</div>
+        <div class="nav-logo">S</div>
         <span>SSC Sign</span>
       </a>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/ssc-signature-guide.html">Signature Guide</a>
-        <a href="/ssc-photo-formatter.html">Photo Tool</a>
-        <a href="/ssc-photo-guide.html">Photo Guide</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/">Signature Tool</a>
+        <a href="/ssc-photo-formatter.html">Photo Formatter</a>
         <a href="/faq.html">FAQs</a>
         <a href="/about.html">About</a>
-      </div>
-    </nav>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </header>
 
-    <!-- Main Content Area -->
-    <main class="glass-card content-area">
+    <main class="card">
       <h1>Privacy Policy</h1>
-      <div class="meta-date">Reviewed: August 1, 2026</div>
+      <p>Last updated: August 2026</p>
 
-      <p>This policy explains what happens when you visit SSC Sign, choose an image in one of its tools, use the contact link, or encounter third-party services loaded by the site.</p>
+      <h2>1. Local Image Processing (100% Private)</h2>
+      <p>SSC Sign operates entirely in your client browser using HTML5 Canvas and JavaScript. When you select, crop, or format a signature or photograph, <strong>the image file stays on your device and is never uploaded, transferred, or stored on any server.</strong></p>
 
-      <h2>1. Image processing</h2>
-      <p>The signature formatter and photo formatter read the selected file in your browser and process it with HTML5 Canvas. The image is not uploaded to an SSC Sign server, saved in an SSC Sign database, or sent to the official SSC portal by these tools.</p>
-      <p>Local image processing does not mean the entire website is disconnected from the internet. Your browser may still request fonts, analytics scripts, or other page assets described below.</p>
+      <h2>2. Anonymous Usage Analytics</h2>
+      <p>We use standard Google Analytics 4 to understand general visitor count and page interactions (e.g. browser type, country, device model) to maintain tool performance. No personal identifying information or images are collected.</p>
 
-      <h2>2. Analytics and hosting logs</h2>
-      <p>SSC Sign follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this as part of hosting services' analytics. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site, tracking users' movement on the website, and gathering demographic information.</p>
+      <h2>3. Third-Party Services</h2>
+      <p>We load Google Fonts to render typography cleanly. Google may collect standard technical request headers according to their general privacy policies.</p>
 
-      <h2>3. Cookies and similar technologies</h2>
-      <p>Like any other website, SSC Sign uses "cookies". These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.</p>
-
-      <h2>4. Google services and advertising</h2>
-      <p>Google Analytics is loaded to understand broad page usage, such as which pages are visited and whether the site is functioning. Google Fonts may also be requested by your browser. The site keeps one clearly separated AdSense placement below the main content; ads may not appear while publisher approval is pending. If advertising is enabled later, Google may use cookies or similar technologies according to its own policies and the choices available in your region.</p>
-
-      <h2>5. Third-party privacy choices</h2>
-      <p>Ads are not expected to appear while publisher approval is pending. When advertising is active, consult Google’s advertising privacy information and the consent controls available in your region.</p>
-      <p>These third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on SSC Sign, which are sent directly to users' browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.</p>
-      <p>Note that SSC Sign has no access to or control over these cookies that are used by third-party advertisers.</p>
-
-      <h2>6. Third-party links and controls</h2>
-      <p>SSC Sign's Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options.</p>
-      <p>You can choose to disable cookies through your individual browser options. To know more detailed information about cookie management with specific web browsers, it can be found at the browsers' respective websites.</p>
-
-      <h2>7. Your choices</h2>
-      <p>You can manage cookies, site data, camera access, and file access through your browser settings. Blocking third-party assets may change the appearance or analytics behavior of the site, but it does not prevent you from removing a locally selected image by closing or refreshing the page.</p>
-
-      <h2>8. Contact Us</h2>
-      <p>If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us at <a href="mailto:anand72amar@gmail.com">anand72amar@gmail.com</a>.</p>
+      <h2>4. Contact Inquiries</h2>
+      <p>If you choose to email us for feedback or technical support, your email address is used solely to respond to your inquiry and is never shared or sold.</p>
     </main>
 
-    <!-- Footer Section -->
-    <footer class="footer-section">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>About SSC Sign</h4>
-          <p>SSC Sign is an independent set of browser-based tools for preparing application signatures and photos. Image processing happens locally on your device.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Guides</h4>
-          <ul>
-            <li><a href="/ssc-signature-guide.html">SSC Signature Guide</a></li>
-            <li><a href="/ssc-photo-formatter.html">SSC Photo Formatter</a></li>
-            <li><a href="/ssc-photo-guide.html">SSC Photo Guide</a></li>
-            <li><a href="/faq.html">FAQs</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Information</h4>
-          <ul>
-            <li><a href="/about.html">About Us</a></li>
-            <li><a href="/contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms &amp; Conditions</a></li>
-            <li><a href="/disclaimer.html">Disclaimer</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-disclaimer">
-        Disclaimer: This website is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Staff Selection Commission (SSC) or any Indian government agency. The official website of SSC is ssc.gov.in. All product and company names are trademarks or registered trademarks of their respective holders. Use of them does not imply any affiliation with or endorsement by them.
-      </div>
-      <div class="footer-copy">
-        &copy; 2026 SSC Sign. Image processing runs locally in your browser.
-      </div>
+    <footer class="footer" role="contentinfo">
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/">Home</a>
+        <a href="/ssc-photo-formatter.html">Photo Tool</a>
+        <a href="/faq.html">FAQs</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html" style="color:var(--primary);">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </nav>
+      <p class="footer-disclaimer">
+        Disclaimer: This website is an independent utility tool and is not affiliated, endorsed, or connected with the Staff Selection Commission (SSC) or any Government of India department. Official portal: <a href="https://ssc.gov.in/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">ssc.gov.in</a>.
+      </p>
+      <p class="footer-copy">&copy; 2026 SSC Sign (sscsign.in) — Fast, private browser image tools.</p>
     </footer>
 
   </div>

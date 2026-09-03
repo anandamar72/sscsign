@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Page Not Found — SSC Sign</title>
+  <title>Page Not Found (404) — SSC Sign</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #030712;
-      --text: #f9fafb;
-      --text-secondary: #9ca3af;
-      --border: rgba(255, 255, 255, 0.08);
-      --accent: linear-gradient(135deg, #6366f1, #8b5cf6);
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: linear-gradient(135deg, #2563eb, #4f46e5);
       --font: 'Inter', -apple-system, sans-serif;
       --font-heading: 'Plus Jakarta Sans', -apple-system, sans-serif;
     }
@@ -32,40 +33,37 @@
       padding: 24px;
       text-align: center;
       -webkit-font-smoothing: antialiased;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .glow-orb {
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
     }
 
     .container {
-      position: relative;
-      z-index: 1;
-      max-width: 400px;
+      max-width: 440px;
+      background: #ffffff;
+      padding: 40px 32px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
     }
 
     h1 {
       font-family: var(--font-heading);
-      font-size: 96px;
+      font-size: 72px;
       font-weight: 800;
       letter-spacing: -0.04em;
-      background: linear-gradient(to right, #6366f1, #d946ef);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--primary);
       line-height: 1;
       margin-bottom: 12px;
     }
 
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
     p {
-      font-size: 16px;
-      color: var(--text-secondary);
+      font-size: 14.5px;
+      color: var(--text-muted);
       line-height: 1.5;
       margin-bottom: 24px;
     }
@@ -74,61 +72,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 28px;
+      padding: 12px 24px;
       background: var(--accent);
       color: #fff;
       text-decoration: none;
-      border-radius: 14px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 15px;
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
       transition: all 0.2s;
     }
 
     a:hover {
+      background: var(--primary-hover);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
-      opacity: 0.95;
-    }
-    /* ---- Light theme overrides ---- */
-    :root {
-      --bg: #f4f7fb;
-      --text: #0f172a;
-      --text-secondary: #5b6b82;
-      --border: #dbe4f0;
-      --accent: linear-gradient(135deg, #2563eb, #4f46e5);
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .glow-orb {
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.10) 0%, transparent 70%);
-    }
-
-    .container {
-      padding: 40px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.28), 0 1px 2px rgba(15, 23, 42, 0.06);
-    }
-
-    h1 {
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
   </style>
 </head>
 <body>
-  <div class="glow-orb"></div>
   <div class="container">
     <h1>404</h1>
-    <p>This page doesn't exist or has been moved.</p>
-    <a href="/">Go to SSC Sign</a>
+    <h2>Page Not Found</h2>
+    <p>The page you are looking for does not exist or has been moved.</p>
+    <a href="/">← Return to Homepage</a>
   </div>
 </body>
 </html>
