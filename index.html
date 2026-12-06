@@ -5,25 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
   <!-- SEO Tags -->
-  <title>SSC CGL, GD, CHSL, MTS &amp; Steno Signature Formatter — 10 to 20 KB</title>
+  <title>SSC CGL, GD, CHSL &amp; MTS Signature Formatter (10–20 KB)</title>
   <meta name="description" content="Free, 100% private signature formatter for SSC CGL, SSC GD Constable, CHSL, MTS, and Stenographer exams. Formats strictly to 10-20 KB JPG at 300 DPI." />
-  <meta name="keywords" content="SSC signature resize, SSC CGL signature, SSC GD signature formatter, SSC CHSL signature, SSC MTS signature, SSC signature 10 to 20 kb" />
   <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://sscsign.in/" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sscsign.in/" />
-  <meta property="og:title" content="SSC CGL, GD, CHSL, MTS &amp; Steno Signature Formatter" />
+  <meta property="og:title" content="SSC CGL, GD, CHSL &amp; MTS Signature Formatter (10–20 KB)" />
   <meta property="og:description" content="Instant, private in-browser signature formatter for all SSC exams. Guaranteed 10–20 KB, 300 DPI." />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="SSC Sign" />
   <meta property="og:image" content="https://sscsign.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="SSC Exams Signature — Free Online Signature Formatter" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SSC CGL, GD, CHSL &amp; MTS Signature Formatter (10–20 KB)" />
+  <meta name="twitter:description" content="Instant, private in-browser signature formatter for all SSC exams. Guaranteed 10–20 KB, 300 DPI." />
+  <meta name="twitter:image" content="https://sscsign.in/og-image.png" />
+  <meta name="twitter:image:alt" content="SSC Exams Signature — Free Online Signature Formatter" />
 
   <!-- Google Fonts: Editorial Serif (Newsreader) paired with Inter and JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QPXZW3RVF6"></script>
@@ -34,15 +51,32 @@
     gtag('config', 'G-QPXZW3RVF6');
   </script>
 
-  <!-- PWA Manifest for Android Installability & ASO -->
+  <!-- PWA Manifest & Theme -->
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#0d0e10" />
+  <meta name="theme-color" id="themeColorMeta" content="#f5f5f7" />
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem("ssc_theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          var m = document.getElementById("themeColorMeta");
+          if (m) m.setAttribute("content", "#0d0e10");
+        }
+      } catch(e) {}
+    })();
+  </script>
 
-  <!-- Schema.org JSON-LD for Google Search Rich Snippets & Utilities Feature -->
+  <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sscsign.in/#website",
+        "name": "SSC Sign",
+        "url": "https://sscsign.in/"
+      },
       {
         "@type": "WebApplication",
         "@id": "https://sscsign.in/#webapp",
@@ -50,6 +84,8 @@
         "url": "https://sscsign.in/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+        "screenshot": "https://sscsign.in/og-image.png",
         "description": "Free, 100% private in-browser signature formatter for SSC CGL, SSC GD, CHSL, MTS, and Stenographer exams. Guarantees 10 to 20 KB and 300 DPI compliance.",
         "offers": {
           "@type": "Offer",
@@ -119,7 +155,7 @@
       --border-strong: #d1d1d6;
       --text-main: #09090b;
       --text-sub: #27272a;
-      --text-muted: #71717a;
+      --text-muted: #52525b;
       --btn-bg: #09090b;
       --btn-text: #ffffff;
       --btn-hover: #27272a;
@@ -287,6 +323,27 @@
       transform: translateY(-1px);
     }
 
+    @media (max-width: 560px) {
+      .app-header {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .brand-wrap {
+        flex: 1 1 100%;
+      }
+      .brand-icon {
+        width: 38px;
+        height: 38px;
+      }
+      .header-actions {
+        margin-left: auto;
+      }
+      .btn-action-pill {
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+    }
+
     .btn-action-pill svg {
       width: 16px;
       height: 16px;
@@ -346,6 +403,12 @@
       border: 1px solid var(--spec-bg);
       font-weight: 700;
       margin-left: auto;
+    }
+
+    @media (max-width: 560px) {
+      .exam-tag.spec-tag {
+        margin-left: 0;
+      }
     }
 
     /* ================= COLLAPSIBLE SETTINGS DRAWER ================= */
@@ -505,14 +568,17 @@
 
     .upload-card {
       grid-area: upload;
+      min-width: 0;
     }
 
     .preview-card {
       grid-area: preview;
+      min-width: 0;
     }
 
     .action-row {
       grid-area: action;
+      min-width: 0;
     }
 
     /* In mobile mode, the download button comes ABOVE the preview section */
@@ -640,6 +706,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
 
     .stage-title {
@@ -662,11 +729,14 @@
       padding: 10px;
       overflow: hidden;
       position: relative;
+      min-width: 0;
     }
 
     .stage-box img, .stage-box canvas {
       max-width: 100%;
       max-height: 100%;
+      width: auto;
+      height: auto;
       object-fit: contain;
       display: block;
       border-radius: 4px;
@@ -702,6 +772,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 10px;
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-muted);
@@ -760,7 +832,10 @@
     .privacy-tag-line {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      text-align: center;
+      gap: 4px 6px;
       font-size: 12px;
       font-weight: 500;
       color: var(--text-muted);
@@ -802,11 +877,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px 12px;
       flex-wrap: wrap;
       font-size: 11.5px;
       color: var(--text-muted);
-      padding: 6px 4px 0;
+      padding: 4px 4px 0;
       transition: color 0.25s ease;
     }
 
@@ -826,6 +901,101 @@
       opacity: 0.35;
     }
 
+    /* Subtle collapsible FAQ & spec notes matching editorial UI */
+    .quick-guide {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      min-width: 0;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .quick-guide-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .quick-guide-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .quick-guide-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .quick-guide-sub a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .quick-guide-sub a:hover {
+      text-decoration: underline;
+    }
+
+    .faq-mini-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .faq-mini-item {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .faq-mini-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-mini-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 9px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-mini-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-mini-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .faq-mini-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-mini-item summary:hover {
+      color: var(--text-main);
+    }
+
+    .faq-mini-item p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      padding: 0 0 10px;
+    }
+
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -835,9 +1005,9 @@
 
     <!-- Header: Editorial Serif Title, Theme Switcher (Light/Dark), Settings Button -->
     <header class="app-header">
-      <a href="index.html" class="brand-wrap">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <a href="/" class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20h9"/>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
           </svg>
@@ -848,16 +1018,16 @@
       <!-- Header Actions: Mode Toggle & Settings -->
       <div class="header-actions">
         <!-- Theme Toggle Button (Light/Dark) -->
-        <button type="button" class="btn-action-pill" id="btnThemeToggle" aria-label="Toggle Light or Dark Mode" title="Toggle Light / Dark Mode">
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="btn-action-pill" id="btnThemeToggle" aria-label="Toggle Light or Dark Mode" aria-pressed="false" title="Toggle Light / Dark Mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
           <span id="themeLabel">Dark</span>
         </button>
 
         <!-- Settings Toggle Button -->
-        <button type="button" class="btn-action-pill" id="btnToggleSettings" aria-label="Toggle Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="btn-action-pill" id="btnToggleSettings" aria-label="Toggle Settings" aria-expanded="false" aria-controls="settingsDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
@@ -933,7 +1103,7 @@
             <input type="range" id="threshRange" class="tuning-slider" min="120" max="220" value="165" />
           </div>
           <button type="button" id="btnRotate" class="btn-rotate-mini">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
             Rotate 90°
           </button>
         </div>
@@ -944,8 +1114,8 @@
 
         <!-- 1. Upload Signature Card -->
         <div class="upload-card" id="dropZone" role="button" tabindex="0" aria-label="Upload signature image">
-          <div class="upload-icon-circle">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="upload-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="17 8 12 3 7 8"/>
               <line x1="12" y1="3" x2="12" y2="15"/>
@@ -954,7 +1124,7 @@
           <span class="upload-headline" id="uploadTitle">Upload Signature</span>
           <span class="upload-hint" id="uploadSub">Click to browse, drag &amp; drop, or paste (Ctrl+V)</span>
           <div class="upload-badge-loaded" id="uploadBadge">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             <span id="fileNameDisplay">File Loaded</span>
           </div>
         </div>
@@ -995,7 +1165,7 @@
         <!-- Action: Download button directly below -->
         <div class="action-row">
           <button type="button" class="btn-download-main" id="btnDownload">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
               <line x1="12" y1="15" x2="12" y2="3"/>
@@ -1004,11 +1174,13 @@
           </button>
 
           <div class="privacy-tag-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>100% Secure &amp; Private — Images never leave your device.</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>100% Secure &amp; Private — Images never leave your device.</span>
+            </span>
             <span class="dot" style="opacity:0.35;">·</span>
             <a href="mailto:anand72amar@gmail.com?subject=Feedback%20for%20SSC%20Sign&amp;body=Hi%20Anand%2C%0A%0AI%20have%20feedback%20regarding%20sscsign.in%3A%0A%0A" class="feedback-mail-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               <span>Feedback</span>
             </a>
           </div>
@@ -1018,22 +1190,50 @@
 
     </main>
 
+    <!-- Quiet Collapsible Specs & FAQs matching FAQPage Schema -->
+    <section class="quick-guide" aria-label="SSC Signature Requirements and FAQs">
+      <div class="quick-guide-head">
+        <h2 class="quick-guide-title">Official SSC Signature Requirements &amp; FAQs</h2>
+        <span class="quick-guide-sub">Need a passport photo? Use the <a href="/ssc-photo-formatter.html">SSC Photo Formatter</a> or read the <a href="/ssc-signature-guide.html">Signature Guide</a>.</span>
+      </div>
+      <div class="faq-mini-list">
+        <details class="faq-mini-item">
+          <summary>What is the official signature size for SSC CGL, GD, CHSL, and MTS?</summary>
+          <p>The signature file size must strictly be between 10 KB and 20 KB in JPG/JPEG format with 300 DPI resolution. Standard dimensions are 4.0 cm width × 2.0 cm height (472 × 236 pixels) for SSC CGL/CHSL/MTS, and 6.0 cm × 2.0 cm (709 × 236 pixels) for SSC GD.</p>
+        </details>
+        <details class="faq-mini-item">
+          <summary>How do I resize my signature to 10 to 20 KB without losing quality?</summary>
+          <p>Upload or drag your signature photo into SSC Sign (sscsign.in). The tool automatically cleans paper shadows, whitens the background, injects 300 DPI metadata, and compresses the JPEG into the 10–20 KB range right inside your browser without any server upload.</p>
+        </details>
+        <details class="faq-mini-item">
+          <summary>Why was my signature rejected on the SSC application portal?</summary>
+          <p>The SSC application portal strictly checks: 1) File size is less than 10 KB or greater than 20 KB; 2) Format is not JPEG/JPG; 3) Incorrect width-to-height ratio; or 4) Blurred signature with grey shadow background.</p>
+        </details>
+      </div>
+    </section>
+
     <!-- Minimalist Crawlable Footer for Google Indexing -->
     <footer class="app-footer">
-      <a href="ssc-photo-formatter.html">Photo Formatter</a>
+      <a href="/ssc-photo-formatter.html">Photo Formatter</a>
       <span class="dot">·</span>
-      <a href="ssc-signature-guide.html">Signature Guide</a>
+      <a href="/ssc-signature-guide.html">Signature Guide</a>
       <span class="dot">·</span>
-      <a href="faq.html">FAQs</a>
+      <a href="/ssc-photo-guide.html">Photo Guide</a>
       <span class="dot">·</span>
-      <a href="privacy.html">Privacy</a>
+      <a href="/faq.html">FAQs</a>
       <span class="dot">·</span>
-      <a href="terms.html">Terms</a>
+      <a href="/about.html">About</a>
       <span class="dot">·</span>
-      <a href="about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <span class="dot">·</span>
+      <a href="/privacy.html">Privacy</a>
+      <span class="dot">·</span>
+      <a href="/terms.html">Terms</a>
+      <span class="dot">·</span>
+      <a href="/disclaimer.html">Disclaimer</a>
       <span class="dot">·</span>
       <a href="mailto:anand72amar@gmail.com?subject=Feedback%20for%20SSC%20Sign&amp;body=Hi%20Anand%2C%0A%0AI%20have%20feedback%20regarding%20sscsign.in%3A%0A%0A" class="feedback-mail-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         <span>Feedback</span>
       </a>
     </footer>
@@ -1047,9 +1247,14 @@
     const btnThemeToggle = document.getElementById("btnThemeToggle");
     const themeIcon = document.getElementById("themeIcon");
     const themeLabel = document.getElementById("themeLabel");
+    const themeColorMeta = document.getElementById("themeColorMeta");
 
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute("content", theme === "dark" ? "#0d0e10" : "#f5f5f7");
+      }
+      btnThemeToggle.setAttribute("aria-pressed", String(theme === "dark"));
       try { localStorage.setItem("ssc_theme", theme); } catch(e){}
       if (theme === "dark") {
         // Moon to Sun icon for switching back to light
@@ -1104,6 +1309,7 @@
     let formattedBlob = null;
     let debounceTimer = null;
     let isCustomUserImage = false;
+    let lastBeforeUrl = null;
 
     // Spec definitions
     const SPECS = {
@@ -1116,6 +1322,7 @@
     btnToggleSettings.addEventListener("click", () => {
       const isOpen = settingsDrawer.classList.toggle("open");
       btnToggleSettings.classList.toggle("active", isOpen);
+      btnToggleSettings.setAttribute("aria-expanded", String(isOpen));
     });
 
     // Inject exact 300 DPI metadata into JPEG APP0 JFIF segment
@@ -1327,8 +1534,8 @@
       }
 
       // Exact 10–20 KB Compression
-      let loQ = 0.35, hiQ = 0.98, bestBlob = null;
-      for (let i = 0; i < 8; i++) {
+      let loQ = 0.08, hiQ = 0.98, bestBlob = null;
+      for (let i = 0; i < 10; i++) {
         const midQ = (loQ + hiQ) / 2;
         const blob = await toBlobPromise(afterCanvas, "image/jpeg", midQ);
         if (blob.size / 1024 > 19.5) {
@@ -1338,7 +1545,7 @@
           loQ = midQ;
         }
       }
-      if (!bestBlob) bestBlob = await toBlobPromise(afterCanvas, "image/jpeg", 0.9);
+      if (!bestBlob) bestBlob = await toBlobPromise(afterCanvas, "image/jpeg", 0.05);
 
       let arrayBuf = await bestBlob.arrayBuffer();
       arrayBuf = ensureMinJpegSize(arrayBuf, 14200);
@@ -1362,14 +1569,17 @@
     // Load user image
     async function handleFile(file) {
       if (!file) return;
+      const url = URL.createObjectURL(file);
       try {
-        const url = URL.createObjectURL(file);
         const img = new Image();
         await new Promise((resolve, reject) => {
           img.onload = () => resolve();
-          img.onerror = () => reject();
+          img.onerror = () => reject(new Error("Unsupported image format"));
           img.src = url;
         });
+
+        if (lastBeforeUrl) URL.revokeObjectURL(lastBeforeUrl);
+        lastBeforeUrl = url;
 
         currentRawImage = img;
         isCustomUserImage = true;
@@ -1386,12 +1596,19 @@
 
         await processSignature();
       } catch(err) {
+        URL.revokeObjectURL(url);
         alert("Please choose a valid JPG, PNG, or WebP image file.");
       }
     }
 
     // Event Listeners
     dropZone.addEventListener("click", () => fileInput.click());
+    dropZone.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
     fileInput.addEventListener("change", e => {
       if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
       fileInput.value = "";
@@ -1455,12 +1672,14 @@
       const spec = SPECS[sizeSelect.value] || SPECS["4x2"];
       const fileName = `SSC_Signature_${spec.cmW}x${spec.cmH}cm_${Math.round(formattedBlob.size/1024)}KB.jpg`;
 
+      const dlUrl = URL.createObjectURL(formattedBlob);
       const a = document.createElement("a");
       a.download = fileName;
-      a.href = URL.createObjectURL(formattedBlob);
+      a.href = dlUrl;
       document.body.appendChild(a);
       a.click();
       a.remove();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
     });
 
     // Initial demo setup

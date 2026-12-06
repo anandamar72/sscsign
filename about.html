@@ -7,12 +7,41 @@
   <title>About SSC Sign — Independent Local Utility Tool</title>
   <meta name="description" content="Learn about SSC Sign, a free in-browser utility tool designed to help SSC CGL, SSC GD, CHSL, and MTS applicants prepare signatures and photos safely." />
   <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://sscsign.in/about.html" />
+
+  <!-- Favicons & PWA -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#f8fafc" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sscsign.in/about.html" />
+  <meta property="og:title" content="About SSC Sign — Independent Local Utility Tool" />
+  <meta property="og:description" content="Learn about SSC Sign, a free in-browser utility tool designed to help SSC CGL, SSC GD, CHSL, and MTS applicants prepare signatures and photos safely." />
+  <meta property="og:image" content="https://sscsign.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="SSC Sign — Free In-Browser Exam Image Utilities" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="SSC Sign" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About SSC Sign — Independent Local Utility Tool" />
+  <meta name="twitter:description" content="Learn about SSC Sign, a free in-browser utility tool designed to help SSC CGL, SSC GD, CHSL, and MTS applicants prepare signatures and photos safely." />
+  <meta name="twitter:image" content="https://sscsign.in/og-image.png" />
+  <meta name="twitter:image:alt" content="SSC Sign — Free In-Browser Exam Image Utilities" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QPXZW3RVF6"></script>
@@ -23,8 +52,16 @@
     gtag('config', 'G-QPXZW3RVF6');
   </script>
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='22' width='100' height='100' fill='%232563eb'/><text x='50' y='68' text-anchor='middle' font-size='52' font-family='system-ui' font-weight='800' fill='white'>S</text></svg>" />
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About SSC Sign",
+    "url": "https://sscsign.in/about.html",
+    "description": "Independent, 100% client-side HTML5 Canvas image utility built to help SSC applicants format signatures and passport photos safely."
+  }
+  </script>
 
   <style>
     :root {
@@ -32,7 +69,7 @@
       --surface: #ffffff;
       --surface-subtle: #f1f5f9;
       --text-main: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --border: #e2e8f0;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
@@ -120,6 +157,11 @@
       color: var(--primary);
     }
 
+    @media (max-width: 640px) {
+      .nav { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+      .nav-links { flex-wrap: wrap; gap: 8px 14px; }
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -190,14 +232,14 @@
 
     .footer-disclaimer {
       font-size: 11.5px;
-      color: #94a3b8;
+      color: #526071;
       max-width: 720px;
       line-height: 1.5;
     }
 
     .footer-copy {
       font-size: 12px;
-      color: #94a3b8;
+      color: #526071;
     }
   </style>
 </head>
@@ -240,8 +282,10 @@
       <nav class="footer-links" aria-label="Footer links">
         <a href="/">Home</a>
         <a href="/ssc-photo-formatter.html">Photo Tool</a>
+        <a href="/ssc-signature-guide.html">Signature Guide</a>
+        <a href="/ssc-photo-guide.html">Photo Guide</a>
         <a href="/faq.html">FAQs</a>
-        <a href="/about.html">About Us</a>
+        <a href="/about.html" style="color:var(--primary);">About Us</a>
         <a href="/contact.html">Contact</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms</a>
